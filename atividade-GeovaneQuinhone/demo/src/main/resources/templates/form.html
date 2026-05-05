@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="index :: head"></head>
+<body class="bg-light">
+
+<div th:replace="index :: menu"></div>
+
+<div class="container mt-4">
+    <div class="card shadow-sm mx-auto" style="max-width: 500px;">
+        <div class="card-body">
+            <h4 class="mb-3">Cadastro de Aluno</h4>
+
+            <form th:action="@{/alunos/salvar}" th:object="${geovaneAluno}" method="post">
+
+                <input type="hidden" th:if="${geovaneAluno.ra != null}" th:field="*{ra}">
+
+                <div class="mb-3">
+                    <label class="form-label">Nome</label>
+                    <input type="text" th:field="*{nome}" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">CPF</label>
+                    <input type="text" th:field="*{cpf}" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Idade</label>
+                    <input type="number" th:field="*{idade}" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Endereço</label>
+                    <input type="text" th:field="*{endereco}" class="form-control">
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a class="btn btn-secondary" th:href="@{/alunos}">Cancelar</a>
+                    <button class="btn btn-primary" type="submit">Salvar</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
